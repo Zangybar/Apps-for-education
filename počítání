@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trénink sčítání</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+        h1 { color: #333; margin-bottom: 1.5rem; }
+        .question { font-size: 2.5rem; font-weight: bold; margin-bottom: 1rem; color: #007bff; }
+        input {
+            width: 80%;
+            padding: 10px;
+            font-size: 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus { border-color: #007bff; }
+        button {
+            margin-top: 1rem;
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 85%;
+        }
+        button:hover { background-color: #218838; }
+        #feedback { margin-top: 1rem; font-weight: bold; min-height: 1.2rem; }
+        .score { margin-top: 1rem; font-size: 0.9rem; color: #666; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Sčítačka 1.0</h1>
+    <div class="question" id="math-question">? + ?</div>
+    <input type="number" id="user-answer" placeholder="Odpověď" autofocus>
+    <br>
+    <button onclick="checkAnswer()">Ověřit</button>
+    <div id="feedback"></div>
+    <div class="score">Správně: <span id="correct-count">0</span> | Celkem: <span id="total-count">0</span></div>
+</div>
+
+<script>
+    let num1, num2, correctAnswer;
+    let correct = 0;
+    let total = 0;
+
+    function generateQuestion() {
+        // Generuje čísla od 1 do 20
+        num1 = Math.floor(Math.random() * 20) + 1;
+        num2 = Math.floor(Math.random() * 20) + 1;
+        correctAnswer = num1 + num2;
+        
+        document.getElementById('math-question').innerText = `${num1} + ${num2}`;
+        document.getElementById('user-answer').value = '';
+        document.getElementById('user-answer').focus();
+    }
+
+    function checkAnswer() {
+        const userValue = parseInt(document.getElementById('user-answer').value);
+        const feedback = document.getElementById('feedback');
+        
+        if (isNaN(userValue)) return;
+
+        total++;
+        if (userValue === correctAnswer) {
+            correct++;
+            feedback.innerText = "Výborně! 🎉";
+            feedback.style.color = "#28a745";
+        } else {
+            feedback.innerText = `Chyba. Bylo to ${correctAnswer}.`;
+            feedback.style.color = "#dc3545";
+        }
+
+        document.getElementById('correct-count').innerText = correct;
+        document.getElementById('total-count').innerText = total;
+
+        // Krátká pauza před dalším příkladem
+        setTimeout(generateQuestion, 1200);
+    }
+
+    // Umožní potvrdit odpověď klávesou Enter
+    document.getElementById('user-answer').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            checkAnswer();
+        }
+    });
+
+    // Spuštění první otázky
+    generateQuestion();
+</script>
+
+</body>
+</html>
